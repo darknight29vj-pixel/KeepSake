@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Keepsake - your memory vault</title>
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <div class="stars" id="stars" aria-hidden="true"></div>
+
+  <aside class="sidebar">
+    <a class="brand" href="#overview"><img src="assets/icons/favicon.svg" alt="" width="30" height="30"><span>Keepsake</span></a>
+    <nav aria-label="Main">
+      <a href="#overview" data-view="overview">Overview</a>
+      <a href="#websites" data-view="websites">Websites</a>
+      <a href="#quotes" data-view="quotes">Quotes</a>
+      <a href="#tags" data-view="tags">Tags</a>
+      <a href="#settings" data-view="settings">Settings</a>
+    </nav>
+  </aside>
+
+  <main>
+    <header class="page-head">
+      <h1 id="heading"></h1>
+      <p id="subheading" class="muted"></p>
+    </header>
+
+    <form class="quick-add" id="quickAdd" novalidate>
+      <input id="quickUrl" type="text" inputmode="url" placeholder="Paste a link to keep it" aria-label="Link to save">
+      <button class="btn primary">+ Save Website</button>
+      <button class="btn" type="button" id="quickQuote">+ Save Quote</button>
+    </form>
+
+    <div class="toolbar" id="toolbar">
+      <input id="search" type="search" aria-label="Search">
+      <select id="sort" aria-label="Sort by">
+        <option value="recent">Recently added</option>
+        <option value="alpha">A to Z</option>
+      </select>
+      <button class="chip" id="favOnly" aria-pressed="false">★ Favorites only</button>
+    </div>
+    <div class="chips" id="filters" aria-label="Filter by tag"></div>
+
+    <div id="content"></div>
+  </main>
+
+  <dialog id="modal" aria-labelledby="modalTitle"></dialog>
+  <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/tags.js"></script>
+  <script src="js/websites.js"></script>
+  <script src="js/quotes.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
