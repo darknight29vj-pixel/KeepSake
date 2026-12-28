@@ -1,0 +1,35 @@
+/* Theme and base styles */
+:root {
+  --bg: #090c19;
+  --surface: #11162a;
+  --line: #252c48;
+  --text: #e9eaf6;
+  --muted: #949ab8;
+  --accent: #b9b4f5;
+  --danger: #f0a0a8;
+  --radius: 16px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { color-scheme: dark; background: var(--bg); }
+body {
+  min-height: 100vh;
+  background: radial-gradient(ellipse at 70% -10%, #1a2045, var(--bg) 55%) fixed;
+  color: var(--text);
+  font: 15px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+h1, h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; line-height: 1.25; }
+h1 { font-size: 32px; }
+h2 { font-size: 20px; }
+h3 { font-size: 16px; font-weight: 600; line-height: 1.4; }
+a { color: inherit; }
+.muted { color: var(--muted); }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.stars { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+.stars i { position: absolute; border-radius: 50%; background: #fff; opacity: .35; }
+.stars i:nth-child(6n) { animation: twinkle 5s ease-in-out infinite alternate; }
+@keyframes twinkle { to { opacity: .85; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
